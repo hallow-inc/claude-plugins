@@ -6,7 +6,7 @@ The hooks need `assure` on `PATH`, plus the adapter for each language the manife
 lists. One line installs `assure` and every adapter at a release tag:
 
 ```sh
-go install github.com/hallow-inc/claude-plugins/plugins/hallow-assurance/...@v0.3.0
+go install github.com/hallow-inc/claude-plugins/plugins/hallow-assurance/...@v0.3.1
 ```
 
 Install the tools the adapters run at the versions your repository pins (`assure tools` lists them):
@@ -58,7 +58,7 @@ v0.2.0 removes the edit guard, protected files, provenance, and reviews. Before 
    v0.2.0 or later `assure` is on `PATH`:
 
    ```sh
-   go install github.com/hallow-inc/claude-plugins/plugins/hallow-assurance/...@v0.3.0
+   go install github.com/hallow-inc/claude-plugins/plugins/hallow-assurance/...@v0.3.1
    ```
 
    ```
@@ -82,7 +82,7 @@ The shared workflow runs `assure evaluate` on every pull request.
      assure:
        permissions:
          contents: read
-       uses: hallow-inc/claude-plugins/.github/workflows/assure-evaluate.yml@plugins/hallow-assurance/v0.3.0
+       uses: hallow-inc/claude-plugins/.github/workflows/assure-evaluate.yml@plugins/hallow-assurance/v0.3.1
    ```
 
    Pass `with: {working-directory: <dir>}` when `assurance.yaml` is not at the repository root.
@@ -118,7 +118,7 @@ jobs:
   audit:
     permissions:
       contents: read
-    uses: hallow-inc/claude-plugins/.github/workflows/assure-audit.yml@plugins/hallow-assurance/v0.3.0
+    uses: hallow-inc/claude-plugins/.github/workflows/assure-audit.yml@plugins/hallow-assurance/v0.3.1
 ```
 
 `assure audit` first shipped in v0.3.0. Pass `with: {working-directory: <dir>}` when
