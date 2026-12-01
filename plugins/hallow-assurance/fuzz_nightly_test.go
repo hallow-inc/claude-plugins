@@ -45,8 +45,8 @@ case "${1:-} ${2:-}" in
       [.[] | select(($label == "" or (.labels | index($label) != null))
                     and (($state == "" and .state == "open") or $state == "all" or .state == $state))
            | {number, title, url}]' "$dir/issues.json" ;;
-  "issue create") echo "https://github.com/hallow-inc/example/issues/$((100 + n))" ;;
-  "issue comment") echo "https://github.com/hallow-inc/example/issues/$3#issuecomment-$n" ;;
+  "issue create") echo "https://github.com/example/example/issues/$((100 + n))" ;;
+  "issue comment") echo "https://github.com/example/example/issues/$3#issuecomment-$n" ;;
   *) echo "gh stub: unexpected call: $*" >&2; exit 2 ;;
 esac
 `
@@ -315,7 +315,7 @@ func TestFuzzNightlyCommentsOnTheOpenIssueWithTheExactTitle(t *testing.T) {
 	issue := func(n int, title, state string, labels ...string) string {
 		b, err := json.Marshal(map[string]any{
 			"number": n, "title": title, "state": state, "labels": labels,
-			"url": fmt.Sprintf("https://github.com/hallow-inc/example/issues/%d", n),
+			"url": fmt.Sprintf("https://github.com/example/example/issues/%d", n),
 		})
 		if err != nil {
 			t.Fatal(err)
@@ -354,7 +354,7 @@ func TestFuzzNightlyCommentsOnTheOpenIssueWithTheExactTitle(t *testing.T) {
 }
 
 func TestFuzzNightlyNamesTheArtifactForAnOversizedInput(t *testing.T) {
-	const runURL = "https://github.com/hallow-inc/claude-plugins/actions/runs/4242"
+	const runURL = "https://github.com/example/example/actions/runs/4242"
 	// Failing needs the full length, so minimization cannot shrink the input below the limit.
 	r := runFuzzNightly(t, map[string]string{
 		"internal/big/big.go": "package big\n",

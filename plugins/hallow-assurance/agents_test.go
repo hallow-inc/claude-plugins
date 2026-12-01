@@ -58,7 +58,7 @@ func TestAgentFilesAreOptionalHelpers(t *testing.T) {
 		if want := strings.TrimSuffix(filepath.Base(p), ".md"); name != want {
 			t.Errorf("%s: name %q, want %q", p, name, want)
 		}
-		got = append(got, "hallow-assurance:"+name)
+		got = append(got, pluginName+":"+name)
 		if d, _ := a.front["description"].(string); len(strings.Fields(d)) < 5 {
 			t.Errorf("%s: description %q does not say when to delegate", p, d)
 		}
@@ -75,7 +75,7 @@ func TestAgentFilesAreOptionalHelpers(t *testing.T) {
 		}
 		checkEditGuidance(t, p, name, a.body)
 	}
-	want := []string{"hallow-assurance:implementer", "hallow-assurance:pruner", "hallow-assurance:verifier"}
+	want := []string{pluginName + ":implementer", pluginName + ":pruner", pluginName + ":verifier"}
 	slices.Sort(got)
 	if !slices.Equal(got, want) {
 		t.Fatalf("agent types %v, want exactly %v", got, want)
@@ -85,7 +85,7 @@ func TestAgentFilesAreOptionalHelpers(t *testing.T) {
 func checkRoleContract(t *testing.T, p, name string, a agentFile) {
 	t.Helper()
 	skills, _ := a.front["skills"].([]any)
-	preloads := slices.ContainsFunc(skills, func(s any) bool { return s == "assure-testing" || s == "hallow-assurance:assure-testing" })
+	preloads := slices.ContainsFunc(skills, func(s any) bool { return s == "assure-testing" || s == pluginName+":assure-testing" })
 	if (name == "verifier" || name == "pruner") && !preloads {
 		t.Errorf("%s: skills %v does not preload assure-testing, so the first test edit runs without the testing guidance", p, a.front["skills"])
 	}

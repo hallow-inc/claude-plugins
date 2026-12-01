@@ -69,7 +69,7 @@ audit:
 GitHub's search index lags issue creation by seconds to minutes, so a re-audit run immediately
 after documenting can file a duplicate.
 
-**Linear** (hallow-inc work), with `LINEAR_API_KEY` and `LINEAR_TEAM_ID` exported:
+**Linear**, with `LINEAR_API_KEY` and `LINEAR_TEAM_ID` exported:
 
 ```yaml
 audit:

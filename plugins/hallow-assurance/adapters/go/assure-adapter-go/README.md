@@ -61,7 +61,7 @@ target runs over its `f.Add` seeds and its committed `testdata/fuzz/<Name>/` cor
 `assure.source` property per changed source file and one case per target; a package with no target
 is a suite with zero cases. Generated files and files under `testdata/` are not listed.
 
-Coverage-guided fuzzing runs nightly in CI (`hallow-assurance-fuzz.yml`, 60 s per target), not in
+Coverage-guided fuzzing runs nightly in CI (60 s per target), not in
 `evaluate`. A fuzz worker reruns `TestMain` with the parent's environment, so a test package that
 narrows `PATH` in `TestMain` fails there with "terminated without fuzzing: EOF".
 

@@ -61,7 +61,7 @@ func componentLine(c Component) string {
 func RenderContext(m *Manifest, only []string) string {
 	comps, levelsSeen, useDefault := m.selection(only)
 	var b strings.Builder
-	fmt.Fprintf(&b, "hallow-assurance context (catalog %s)\n\n", m.Catalog.Version)
+	fmt.Fprintf(&b, "assure context (catalog %s)\n\n", m.Catalog.Version)
 	if useDefault {
 		fmt.Fprintf(&b, "Default level: %s (paths no component matches)\n", m.DefaultLevel)
 	}

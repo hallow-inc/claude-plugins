@@ -1,13 +1,13 @@
 ---
 name: assure-testing
 description: >-
-  How to write tests in a repo governed by hallow-assurance (an assurance.yaml at the root).
+  How to write tests in a repo governed by assure (an assurance.yaml at the root).
   Use when writing or changing tests, property tests, fuzz targets, or fuzz corpora; when
   reproducing a bug before fixing it; when assure check or assure evaluate reports a failing
   objective; or when uncovered code needs a coverage resolution.
 ---
 
-# Testing under hallow-assurance
+# Testing under assure
 
 `assure` decides pass or fail from evidence the adapters collect. These rules hold in every
 language. For the language's tools, flags, and idioms, run `assure classify <path>` to get the

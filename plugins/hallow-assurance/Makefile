@@ -11,7 +11,7 @@ GOFILES = $(shell git ls-files '*.go')
 .DEFAULT_GOAL := help
 
 help: ## Show available commands
-	@echo "hallow-assurance - Development Commands"
+	@echo "assure - Development Commands"
 	@echo ""
 	@echo "Usage: make [target]"
 	@echo ""
