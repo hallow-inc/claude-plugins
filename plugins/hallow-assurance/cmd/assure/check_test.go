@@ -19,15 +19,18 @@ func (r repo) git(args ...string) {
 
 func toolPath(t *testing.T, tools ...string) string {
 	t.Helper()
-	dirs := []string{adapterBin}
+	// Link each tool alone: its own dir may hold others (mise puts gremlins beside go) that CI lacks.
+	bin := t.TempDir()
 	for _, tool := range tools {
 		p, err := exec.LookPath(tool)
 		if err != nil {
 			t.Skipf("%s not on PATH", tool)
 		}
-		dirs = append(dirs, filepath.Dir(p))
+		if err := os.Symlink(p, filepath.Join(bin, tool)); err != nil {
+			t.Fatal(err)
+		}
 	}
-	return strings.Join(append(dirs, "/usr/bin", "/bin"), string(os.PathListSeparator))
+	return strings.Join([]string{adapterBin, bin, "/usr/bin", "/bin"}, string(os.PathListSeparator))
 }
 
 func goRepo(t *testing.T) repo {
