@@ -129,15 +129,15 @@ func TestMarketplaceListsThePlugin(t *testing.T) {
 	var mk struct {
 		Plugins []struct{ Name, Source string } `json:"plugins"`
 	}
-	if err := json.Unmarshal(read(t, "../../.claude-plugin/marketplace.json"), &mk); err != nil {
+	if err := json.Unmarshal(read(t, marketplacePath), &mk); err != nil {
 		t.Fatal(err)
 	}
 	for _, p := range mk.Plugins {
-		if p.Name == "hallow-assurance" && p.Source == "./plugins/hallow-assurance/plugin" {
+		if p.Name == pluginName && p.Source == pluginSource {
 			return
 		}
 	}
-	t.Fatalf("marketplace has no hallow-assurance entry pointing at ./plugins/hallow-assurance/plugin: %+v", mk.Plugins)
+	t.Fatalf("marketplace has no %s entry pointing at %s: %+v", pluginName, pluginSource, mk.Plugins)
 }
 
 func stopMessage(t *testing.T, code int, out string) string {
@@ -169,8 +169,8 @@ func pluginJSON(version string) string {
 	if version != "" {
 		v = "  \"version\": \"" + version + "\",\n"
 	}
-	return "{\n  \"$schema\": \"https://json.schemastore.org/claude-code-plugin-manifest.json\",\n  \"name\": \"hallow-assurance\",\n" + v +
-		"  \"description\": \"Verification in proportion to criticality.\",\n  \"license\": \"LicenseRef-Hallow-Internal\",\n  \"keywords\": [\"verification\", \"assurance\"]\n}\n"
+	return "{\n  \"$schema\": \"https://json.schemastore.org/claude-code-plugin-manifest.json\",\n  \"name\": \"" + pluginName + "\",\n" + v +
+		"  \"description\": \"Verification in proportion to criticality.\",\n  \"keywords\": [\"verification\", \"assurance\"]\n}\n"
 }
 
 func pluginCopy(t *testing.T, manifest string) string {
@@ -313,21 +313,21 @@ func TestMarketplaceEntryCarriesNoVersion(t *testing.T) {
 	var mk struct {
 		Plugins []map[string]any `json:"plugins"`
 	}
-	if err := json.Unmarshal(read(t, "../../.claude-plugin/marketplace.json"), &mk); err != nil {
+	if err := json.Unmarshal(read(t, marketplacePath), &mk); err != nil {
 		t.Fatal(err)
 	}
 	found := false
 	for _, p := range mk.Plugins {
-		if p["name"] != "hallow-assurance" {
+		if p["name"] != pluginName {
 			continue
 		}
 		found = true
 		if v, ok := p["version"]; ok {
-			t.Errorf("marketplace hallow-assurance entry has version %#v; plugin.json silently overrides it, so two versions would disagree", v)
+			t.Errorf("marketplace %s entry has version %#v; plugin.json silently overrides it, so two versions would disagree", pluginName, v)
 		}
 	}
 	if !found {
-		t.Fatal("marketplace has no hallow-assurance entry")
+		t.Fatalf("marketplace has no %s entry", pluginName)
 	}
 }
 

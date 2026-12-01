@@ -147,7 +147,7 @@ func TestStarterCatalogHasNoCodeShapeObjectives(t *testing.T) {
 	}
 	for _, o := range c.Objectives {
 		if strings.HasPrefix(o.ID, "CODE-") || o.Evidence == "lint.sarif" {
-			t.Errorf("v0 contains %s (evidence %s); hallow-assurance judges behaviour evidence, and a repo's own lint owns code shape", o.ID, o.Evidence)
+			t.Errorf("v0 contains %s (evidence %s); assure judges behaviour evidence, and a repo's own lint owns code shape", o.ID, o.Evidence)
 		}
 	}
 }

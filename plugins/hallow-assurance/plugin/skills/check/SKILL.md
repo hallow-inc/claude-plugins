@@ -1,6 +1,6 @@
 ---
 name: check
-description: Run the hallow-assurance fast check on the working tree, then optionally the full evaluation.
+description: Run the assure fast check on the working tree, then optionally the full evaluation.
 disable-model-invocation: true
 ---
 

@@ -22,7 +22,7 @@ esac
 if [ -n "$version" ]; then
   install="Install it with: go install github.com/hallow-inc/claude-plugins/plugins/hallow-assurance/...@v$version"
 else
-  install="The plugin version could not be read from plugin.json; install assure as the hallow-assurance plugin README describes."
+  install="The plugin version could not be read from plugin.json; install assure as the plugin README describes."
 fi
 
 if ! command -v assure >/dev/null 2>&1; then

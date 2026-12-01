@@ -29,7 +29,7 @@ func runAudit(args []string, stdout, stderr io.Writer) int {
 	}
 	m, err := app.ManifestFor(wd)
 	if errors.Is(err, core.ErrNoManifest) {
-		return fail(2, fmt.Errorf("%w; run `assure init` to adopt hallow-assurance in this repository", err))
+		return fail(2, fmt.Errorf("%w; run `assure init` to adopt assure in this repository", err))
 	}
 	if err != nil {
 		return fail(2, err)

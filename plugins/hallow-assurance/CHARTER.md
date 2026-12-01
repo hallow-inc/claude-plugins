@@ -1,4 +1,4 @@
-# hallow-assurance — Charter & Build Outline
+# assure — Charter & Build Outline
 
 > Owner: Brandon · Status: **Draft v0** · Last updated: 2026-10-27
 >
@@ -11,7 +11,7 @@
 
 ## Purpose
 
-Give every Hallow codebase, in any language, a consistent and enforceable way to verify software in
+Give any codebase, in any language, a consistent and enforceable way to verify software in
 proportion to how much its failure matters, and help coding agents meet that bar while they work.
 It verifies the code through tests, mutation, fuzzing, and Lean proofs; it does not restrict who
 edits what.
@@ -35,9 +35,9 @@ model**, not their paperwork.
 3. **An objectives catalog** — language-neutral objectives (our Annex A), each with the levels it
    applies at, evidence type, thresholds, and per-language
    implementations or declared alternatives.
-4. **A Claude Code plugin** (`hallow-assurance`) — two hooks, optional subagents, and skills that
+4. **A Claude Code plugin** (`assure`) — two hooks, optional subagents, and skills that
    tell an agent what the framework expects at session start and check its work before it stops.
-   Distributed through the existing Hallow plugin marketplace.
+   Distributed through a Claude Code plugin marketplace.
 
 ## Design invariants (non-negotiable)
 
@@ -47,7 +47,7 @@ model**, not their paperwork.
    produce findings (inspections) but never verdicts.
 3. **CI reruns everything.** `assure evaluate` decides the same way on a laptop and in CI, and the
    hooks are early warning. A repo that makes the `assure-gate` job a required check gets its
-   verdict from a machine the agent cannot write to. A developer can adopt hallow-assurance alone,
+   verdict from a machine the agent cannot write to. A developer can adopt assure alone,
    without the team or project adopting it.
 4. **Adapters emit evidence; the evaluator decides.** No thresholds live in adapters.
 5. **Fail closed.** Missing or malformed evidence fails the objective unless a valid waiver covers it.
@@ -73,7 +73,7 @@ In scope:
 - Claude Code plugin: SessionStart and Stop hooks, three optional subagents, skills
 - CI integration: required status check, PR report, nightly runs
 - Tool qualification fixtures (seeded-bug repos) for each adapter
-- Pilot: the Hallow AI repo (Go)
+- Pilot: one Go repository
 
 ## Non-goals (for now)
 
@@ -124,12 +124,12 @@ v1:
 
 ## Repository layout
 
-Lives at `plugins/hallow-assurance/` inside the `hallow-claude-plugins` marketplace repo. OpenSpec
-changes and specs live in that repo's root `openspec/`; the marketplace entry's `source` points at
-`./plugins/hallow-assurance/plugin`. CI for invariant 3 is that repo's.
+One Go module. The Claude Code plugin is its `plugin/` directory, which a marketplace entry's
+`source` points at. OpenSpec changes, CI for invariant 3, and the marketplace manifest belong to
+the repository that hosts the module.
 
 ```
-plugins/hallow-assurance/
+<module root>/
   CHARTER.md
   CLAUDE.md
   assurance.yaml                 # dogfooding: this repo's own manifest
@@ -480,12 +480,12 @@ never reassigned, and new work takes a letter suffix.
   subagents remain as optional helpers
 
 **M4b — Skills, commands**
-- `assure-testing` skill + Go reference embedded in the adapter (`describe` names it); `/hallow-assurance:*` commands
+- `assure-testing` skill + Go reference embedded in the adapter (`describe` names it); slash commands
 - SubagentStop `check --role` for the verifier
 
 **M4c — Solo adoption**
 - `release-channel`: one `go install …/...@<tag>` line installs `assure` and every adapter from a
-  `plugins/hallow-assurance/v0.N.x` tag, and `plugin.json` `version` moves with the tag; reusable
+  `v0.N.x` release tag (tag scheme in `plugin/INSTALL.md`), and `plugin.json` `version` moves with the tag; reusable
   `assure-evaluate.yml` whose `uses:` ref picks the binaries; `assure reviews --pr <n>` writes the
   reviews file, so `assure reviews` + `assure evaluate --merge-base-with` is the one entrypoint locally
   and in CI; README licensing consent for personal repos
@@ -565,7 +565,7 @@ stays authoritative) once a stable Go implementation and JSON mapping exist.
 
 - `TODO(decide)` Catalog and waiver approvers per level
 - Distribution: resolved to `go install …/cmd/assure@<tag>` and
-  `…/adapters/go/assure-adapter-go@<tag>` from `plugins/hallow-assurance/v0.N.x` tags (one tag
+  `…/adapters/go/assure-adapter-go@<tag>` from `v0.N.x` release tags (one tag
   versions both). A hook-protocol bump forces a minor bump. No prebuilt binaries until a non-Go
   adopter needs them.
 - `TODO(decide)` Level assignments for the pilot repo's packages
@@ -580,7 +580,7 @@ stays authoritative) once a stable Go implementation and JSON mapping exist.
 
 ## Starting the first Claude Code session
 
-1. Add `CHARTER.md` and `CLAUDE.md` under `plugins/hallow-assurance/` in `hallow-claude-plugins`.
+1. Add `CHARTER.md` and `CLAUDE.md` at the module root.
 2. Start in plan mode. Prompt:
    > Read CHARTER.md and CLAUDE.md. Propose a plan for M0 only: file list, schemas, and the tests
    > you'll write. Don't write code until I approve the plan.
